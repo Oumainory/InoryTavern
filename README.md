@@ -13,12 +13,12 @@
 
 ## ✨ 核心特性
 
-- 🚀 **开箱即用**：纯 Node.js 架构，**零 C++ / 原生依赖**。在 Windows、Linux、macOS 上 `npm install && npm run dev` 即可秒级启动，再也不会被 `node-gyp` 折腾。
-- 🧠 **内置 RAG 长期记忆**：无需配置 `pgvector` / `chromadb` 等向量库。系统会在每轮对话后自动抽取记忆入库，下一轮用纯 JS 余弦相似度检索，让 AI 自然地记住你的名字、喜好、剧情走向。
-- 🎙️ **多模型路由 + 角色专属 TTS**：聊天 / 智能捏卡 / 语音朗读 三个场景可独立指定模型；**全面兼容 OpenAI TTS 接口规范**，支持自定义 Voice ID 为角色绑定专属音色。*(注：代码层面对 Kokoro TTS 进行了专属优化，若你的 API 提供 Kokoro 模型，可完美支持多语种与音色推导)*
-- ✨ **AI 智能捏卡**：一句话描述，AI 自动生成完整角色设定（人设、世界书、开场白）并填充表单。
-- 📥 **Tavern 角色卡互导**：支持标准 PNG `tEXt(chara)` 规范的导入与导出，可与 SillyTavern / Tavern 等生态互通。
-- 🌗 **现代 WebUI**：Next.js 16 + React 19 + Tailwind 4 + Shadcn base-nova 风格，深色模式原生支持。
+- 🚀 **开箱即用**：纯 Node.js 架构，`npm install && npm run dev` 即可启动，跨 Windows / Linux / macOS。
+- 🧠 **RAG 长期记忆**：无需向量库。每轮对话自动抽取记忆入库，下一轮用纯 JS 余弦相似度检索。
+- 🎙️ **多模型路由 + 角色 TTS**：聊天 / 捏卡 / 语音三个场景可独立指定模型；兼容 OpenAI 格式 TTS，Kokoro 用户可绑定专属音色。
+- ✨ **AI 智能捏卡**：一句话描述，自动生成完整角色设定。
+- 📥 **Tavern 角色卡互导**：支持标准 PNG `tEXt(chara)` 规范，与 SillyTavern / Tavern 互通。
+- 🌗 **现代 WebUI**：Next.js 16 + React 19 + Tailwind 4 + Shadcn base-nova，深色模式原生支持。
 
 ---
 
@@ -53,21 +53,16 @@ npm run dev
 
 打开 [http://localhost:3000](http://localhost:3000) 即可看到酒馆首页 🎉
 
+> � **部署到服务器**：把上面的 `npm run dev` 换成 `npm run build && npm start` 即可。仓库根目录还有 [`start-dev.sh`](./start-dev.sh) / [`start-prod.sh`](./start-prod.sh) 两个一键脚本，Windows 平台可参考 [update.bat](./update.bat) 自行写一个 `start-prod.bat`。
+
 ### 🔄 如何更新
 
-当项目有新版本发布时，你不需要手动执行复杂的命令。仓库根目录已经内置了**一键更新脚本**，包含拉取代码、安装依赖、生成 Prisma 客户端、同步数据库结构 4 步，无论未来更新了什么内容，使用此脚本均可保证环境一致性。
+项目根目录内置了一键更新脚本，自动完成 `git pull` + `npm install` + `prisma generate` + `prisma db push` 四步：
 
-- **Windows 用户**：直接双击运行项目根目录下的 [`update.bat`](./update.bat) 文件即可自动完成全部更新流程。
-- **Mac / Linux 用户**：在终端进入项目根目录，运行 `bash update.sh` 即可完成更新。
+- **Windows**：双击 [`update.bat`](./update.bat)
+- **Mac / Linux**：`bash update.sh`
 
-> 💡 **小贴士**：如果更新后前端行为异常，建议在更新前先停掉 `npm run dev` 进程（避免 Prisma 缓存旧 schema），更新完再重启即可。
-
-### 生产部署
-
-```bash
-npm run build
-npm start
-```
+更新前先停掉 `npm run dev` 进程，避免 Prisma 缓存旧 schema。
 
 ---
 
@@ -83,7 +78,7 @@ npm start
 | `OPENAI_TTS_MODEL` | 语音模型兜底值 | ❌ |
 | `OPENAI_EMBEDDING_MODEL` | RAG 向量化模型 | ❌ |
 
-> **小贴士**：进入「设置」页后可以分别独立指定 *聊天模型*、*捏卡模型*、*语音模型*，并可以试听 Kokoro 8 种语言 × 多种音色的组合。
+> 进入「设置」页后可分别独立指定 *聊天模型*、*捏卡模型*、*语音模型*，并可试听 TTS 效果。
 
 ---
 
@@ -142,6 +137,7 @@ InoryTavern/
 │   │   ├── input.tsx                 #   输入框
 │   │   ├── link-button.tsx           #   链接按钮（a 标签）
 │   │   ├── radio-group.tsx           #   单选组（自研轻量版）
+│   │   ├── sheet.tsx                 #   移动端抽屉
 │   │   ├── slider.tsx                #   滑动条
 │   │   ├── switch.tsx                #   开关
 │   │   ├── tabs.tsx                  #   标签页
@@ -158,7 +154,7 @@ InoryTavern/
 │   ├── store.ts                      # Zustand 状态（带 persist）
 │   ├── types.ts                      # 共享 TS 类型
 │   ├── utils.ts                      # cn() 工具
-│   ├── vector.ts                     # ⭐ 纯 JS 余弦相似度（零依赖）
+│   ├── vector.ts                     # 纯 JS 余弦相似度
 │   └── png-utils.ts                  # Tavern PNG 角色卡 tEXt 编解码
 ├── prisma/
 │   └── schema.prisma                 # Character / Chat / Memory / WorldbookEntry / Setting
@@ -167,7 +163,10 @@ InoryTavern/
 ├── .gitignore                        # Git 忽略规则
 ├── update.bat                        # Windows 一键更新脚本
 ├── update.sh                         # Mac/Linux 一键更新脚本
+├── start-dev.sh                      # Mac/Linux 一键启动脚本（开发模式，带 HMR）
+├── start-prod.sh                     # Mac/Linux 一键启动脚本（生产模式，推荐部署）
 ├── components.json                   # Shadcn 配置
+├── middleware.ts                     # 全局 CORS（为 /api/* 加跨域头）
 ├── next.config.ts                    # Next.js 配置
 ├── tsconfig.json                     # TypeScript 配置
 ├── package.json
@@ -193,7 +192,7 @@ A：通常是 `baseUrl` 不正确或上游服务在重启。进入「设置」�
 A：已在代码层修复：针对 Kokoro 接口，短句试听时会强制通过 `voice` ID 首字母推导 `lang` 参数，精准绕开文本语种误判。
 
 **Q：embedding 调用太慢？**
-A：可在 `.env` 把 `OPENAI_EMBEDDING_MODEL` 改成更小的模型（如 `text-embedding-3-small` → `text-embedding-3-large` 的反向升级通常无意义，前者已经足够）。
+A：`.env` 里 `OPENAI_EMBEDDING_MODEL` 换成更小的模型即可（如 `text-embedding-3-small`）。
 
 **Q：我想换个数据库（比如 Postgres）？**
 A：修改 `prisma/schema.prisma` 的 `datasource db provider`，然后 `npx prisma db push` 即可。代码本身不依赖任何 SQLite 特性。
@@ -212,11 +211,4 @@ A：修改 `prisma/schema.prisma` 的 `datasource db provider`，然后 `npx pri
 
 ## 📜 License
 
-[MIT](https://opensource.org/licenses/MIT) — 自由使用、修改、分发，只需保留原作者声明。
-
----
-
-<p align="center">
-  Made with ❤️ by the InoryTavern community<br/>
-  <sub>愿每个深夜，都有角色陪你说话。</sub>
-</p>
+[MIT](https://opensource.org/licenses/MIT)

@@ -259,7 +259,7 @@ export function ChatWorkspace({
           character={character}
           chatId={currentChatId}
           initialMessages={initialMessages}
-          onMessagesChange={refreshChats}
+          onMessagesChange={undefined}
           onOpenChats={() => setSheetOpen(true)}
         />
       </section>

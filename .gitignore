@@ -69,3 +69,11 @@ Desktop.ini
 *.swp
 *.swo
 
+# AI 助手协作文件（IDE 自动生成，仅供本地 AI 助手使用，无需提交）
+AGENTS.md
+CLAUDE.md
+
+# 临时诊断文件
+.tmp-*
+*.tmp
+

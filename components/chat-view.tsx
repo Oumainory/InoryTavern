@@ -194,11 +194,6 @@ export function ChatView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chatId]);
 
-  // 把 messages 同步给父级
-  useEffect(() => {
-    onMessagesChange?.(messages);
-  }, [messages, onMessagesChange]);
-
   // 自动滚动到底部
   useEffect(() => {
     const el = scrollRef.current;
