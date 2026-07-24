@@ -43,7 +43,7 @@ function SheetOverlay({
     <DialogPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 isolate z-[60] bg-black/40 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-[60] bg-black/40 duration-200 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -68,26 +68,24 @@ function SheetContent({
   // 确保最终 className 包含完整的 fixed z-[60] bg-background 系列样式。
   const sideClasses = {
     left: cn(
-      // 定位：左半屏、全高
       "inset-y-0 left-0 h-full w-3/4 max-w-sm border-r",
-      // 滑入滑出
-      "data-open:animate-in data-open:slide-in-from-left",
-      "data-closed:animate-out data-closed:slide-out-to-left"
+      "data-open:animate-in data-open:slide-in-from-left-full",
+      "data-closed:animate-out data-closed:slide-out-to-left-full"
     ),
     right: cn(
       "inset-y-0 right-0 h-full w-3/4 max-w-sm border-l",
-      "data-open:animate-in data-open:slide-in-from-right",
-      "data-closed:animate-out data-closed:slide-out-to-right"
+      "data-open:animate-in data-open:slide-in-from-right-full",
+      "data-closed:animate-out data-closed:slide-out-to-right-full"
     ),
     top: cn(
       "inset-x-0 top-0 w-full h-1/3 max-h-sm border-b",
-      "data-open:animate-in data-open:slide-in-from-top",
-      "data-closed:animate-out data-closed:slide-out-to-top"
+      "data-open:animate-in data-open:slide-in-from-top-full",
+      "data-closed:animate-out data-closed:slide-out-to-top-full"
     ),
     bottom: cn(
       "inset-x-0 bottom-0 w-full h-1/3 max-h-sm border-t",
-      "data-open:animate-in data-open:slide-in-from-bottom",
-      "data-closed:animate-out data-closed:slide-out-to-bottom"
+      "data-open:animate-in data-open:slide-in-from-bottom-full",
+      "data-closed:animate-out data-closed:slide-out-to-bottom-full"
     ),
   }[side];
 

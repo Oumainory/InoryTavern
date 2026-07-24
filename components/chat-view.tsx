@@ -754,7 +754,7 @@ function Bubble({
             className={cn(
               // 移动端：始终可见（无 hover 概念）
               // 桌面端：默认透明，悬停气泡时显示
-              "mt-1 flex flex-wrap items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity",
+              "mt-1 flex flex-wrap items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity relative z-10",
               isUser && "flex-row-reverse"
             )}
           >
