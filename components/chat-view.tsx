@@ -754,7 +754,7 @@ function Bubble({
             className={cn(
               // 移动端：始终可见（无 hover 概念）
               // 桌面端：默认透明，悬停气泡时显示
-              "mt-1 flex items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity",
+              "mt-1 flex flex-wrap items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity",
               isUser && "flex-row-reverse"
             )}
           >
@@ -769,14 +769,16 @@ function Bubble({
                 {speaking ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5" />}
               </IconBtn>
             )}
-            {canRegen && (
-              <IconBtn
-                onClick={onRegenerate}
-                title={isUser ? "用此条用户消息重新请求 AI" : "重新生成（追加到分支）"}
-              >
-                <RefreshCw className="size-3.5" />
-              </IconBtn>
-            )}
+            {/* 重新生成：始终渲染，canRegen 为 false 时点击不做事（regenerate() 内部会早退）。
+                这样做是为了让移动端和桌面端的 UI 完全一致，
+                避免在 greeting 阶段（lastUserIdx < 0）时移动端看到"按钮缺失"的不一致体验。 */}
+            <IconBtn
+              onClick={onRegenerate}
+              title={isUser ? "用此条用户消息重新请求 AI" : "重新生成（追加到分支）"}
+              disabled={!canRegen}
+            >
+              <RefreshCw className="size-3.5" />
+            </IconBtn>
             <IconBtn onClick={onDelete} title="删除此条" hoverDanger>
               <X className="size-3.5" />
             </IconBtn>
@@ -793,12 +795,15 @@ function IconBtn({
   children,
   active,
   hoverDanger,
+  disabled,
 }: {
   onClick: () => void;
   title: string;
   children: React.ReactNode;
   active?: boolean;
   hoverDanger?: boolean;
+  /** 禁用态：不可点击、降低不透明度、移动端避免误触 */
+  disabled?: boolean;
 }) {
   return (
     <button
@@ -806,8 +811,10 @@ function IconBtn({
       onClick={onClick}
       title={title}
       aria-label={title}
+      disabled={disabled}
       className={cn(
         "size-7 rounded-md flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors",
+        "disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
         active && "bg-muted text-foreground",
         hoverDanger && "hover:text-destructive"
       )}

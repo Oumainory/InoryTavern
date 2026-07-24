@@ -8,8 +8,11 @@
 //     </SheetContent>
 //   </Sheet>
 //
-// 与 Dialog 的区别：抽屉从屏幕边缘滑入，半屏宽，常用于移动端导航。
-// 桌面端可作为侧边导航使用。
+// 设计要点：
+// - 抽屉从屏幕边缘滑入，半屏宽，常用于移动端导航
+// - 桌面端可作为侧边导航使用
+// - Portal 自动渲染到 body，所以父级 overflow-hidden 不会影响
+// - 移动端默认 z-[60]（比 backdrop 高），确保能覆盖在最上层
 
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -40,7 +43,7 @@ function SheetOverlay({
     <DialogPrimitive.Backdrop
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/40 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-[60] bg-black/40 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -60,10 +63,14 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }: SheetContentProps) {
-  // 抽屉的滑入/滑出动画 + 定位
+  // 抽屉的定位 + 滑入/滑出动画
+  // 关键点：所有定位类放最外层，动画类通过 cn 拼接，
+  // 确保最终 className 包含完整的 fixed z-[60] bg-background 系列样式。
   const sideClasses = {
     left: cn(
+      // 定位：左半屏、全高
       "inset-y-0 left-0 h-full w-3/4 max-w-sm border-r",
+      // 滑入滑出
       "data-open:animate-in data-open:slide-in-from-left",
       "data-closed:animate-out data-closed:slide-out-to-left"
     ),
@@ -90,8 +97,13 @@ function SheetContent({
       <DialogPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 bg-popover text-popover-foreground shadow-lg duration-200 outline-none",
+          // 基础定位 + 外观（确保在所有 viewport 都能滑出）
+          "fixed z-[70] bg-card text-card-foreground shadow-2xl outline-none",
+          // duration 用于动画持续时间（与 tw-animate-css 的 --tw-duration 协同）
+          "duration-200",
+          // side 相关：定位 + 动画
           sideClasses,
+          // 用户传入的 className
           className
         )}
         {...props}
