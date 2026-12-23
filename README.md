@@ -7,7 +7,7 @@
 [![React](https://img.shields.io/badge/React-19-149eca)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)](https://www.typescriptlang.org)
 [![Prisma](https://img.shields.io/badge/Prisma-6-2d3748)](https://www.prisma.io)
-[![License](https://img.shields.io/badge/license-MIT-green)](#license)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 
 ---
 
@@ -211,4 +211,4 @@ A：修改 `prisma/schema.prisma` 的 `datasource db provider`，然后 `npx pri
 
 ## 📜 License
 
-[MIT](https://opensource.org/licenses/MIT)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)
